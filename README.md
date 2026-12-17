@@ -20,7 +20,7 @@
   <img alt="GSAP" src="https://img.shields.io/badge/GSAP-ScrollTrigger-0a0c14?style=flat-square&logo=greensock&logoColor=e9b45c" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-v4-0a0c14?style=flat-square&logo=tailwindcss&logoColor=e9b45c" />
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-0a0c14?style=flat-square&logo=vite&logoColor=e9b45c" />
-  <img alt="Deployed on Vercel" src="https://img.shields.io/badge/Vercel-deployed-0a0c14?style=flat-square&logo=vercel&logoColor=e9b45c" />
+  <img alt="Deployed on Cloudflare" src="https://img.shields.io/badge/Cloudflare-deployed-0a0c14?style=flat-square&logo=cloudflare&logoColor=e9b45c" />
 </p>
 
 <p align="center">
@@ -87,7 +87,7 @@ Good software is a long exposure. Nothing shows up at once; you stack a thousand
 | Motion | GSAP ScrollTrigger, Lenis smooth scroll, Motion (springs, layout) |
 | Styling | Tailwind CSS v4, CSS custom properties, registered `@property` for animatable font axes |
 | Content | GitHub REST API importer, Phosphor and Simple Icons |
-| Hosting | Vercel |
+| Hosting | Cloudflare Workers |
 
 ## Run it locally
 
@@ -101,7 +101,19 @@ npm run build      # production build in dist/
 |---|---|
 | `npm run github -- <username>` | Pulls your public repos, ranks them (stars, forks, docs, recency) and writes `src/data/github.json` |
 | `npm run shots` | Re-captures the README screenshots from the live site with your installed Edge/Chrome |
-| `npx vercel deploy --prod` | Ships to production |
+| `git push origin main` | Ships to production: Cloudflare builds and publishes it automatically |
+
+## Updating the live site
+
+For people and AI agents alike. Every push to `main` goes live on [cbharsha.loc.cc](https://cbharsha.loc.cc) within a few minutes.
+
+1. **Add or edit a project:** add its repo to `src/data/github.json` (same shape as the others), then put its title, text, image and `score` (higher shows first) in `projectOverrides` in `src/content.ts`.
+2. **Project picture:** save a 1440 x 900 image in `public/work/`.
+3. **Resume:** replace `public/resume.pdf`, keeping the same file name.
+4. **Contact details and experience:** edit `profile` and `experience` in `src/content.ts`.
+5. Run `npm run build`. If it passes, commit and push to `main`.
+
+Keep the existing design unless asked to change it. Leave `wrangler.jsonc` and the domain's DNS records alone: `mail.cbharsha.loc.cc` is a separate app on the same domain.
 
 ## Make it yours
 
