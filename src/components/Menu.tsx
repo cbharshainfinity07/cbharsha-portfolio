@@ -19,23 +19,26 @@ const GRADE = 'saturate(0.88) contrast(1.05)'
 /*
   Work mega menu: project list on the left, a live preview on the right.
   Hovering a project crossfades its real screenshot in, with a one-line story, stack and actions.
+  On phones (touch) the preview sits on top: the first tap previews a project, a second tap opens it.
 */
-function WorkPanel({ close }: { close: () => void }) {
+function WorkPanel({ close, touch = false }: { close: () => void; touch?: boolean }) {
   const [active, setActive] = useState(0)
   const p = projects[active]
   return (
-    <div className="grid w-[min(780px,calc(100vw-28px))] grid-cols-[290px_1fr] gap-2 p-2">
+    <div className="grid w-full grid-cols-1 gap-2 p-2 md:w-[min(780px,calc(100vw-28px))] md:grid-cols-[290px_1fr]">
       <div className="flex flex-col">
         <p className="t-mono flex items-center justify-between px-3 pb-2 pt-2 text-[10px] uppercase tracking-[0.16em] text-ink-faint">
           Selected work <span>{String(projects.length).padStart(2, '0')}</span>
         </p>
+        <div className="grid grid-cols-2 md:grid-cols-1">
         <LayoutGroup id="work-menu">
           {projects.map((pr, i) => (
             <button
               key={pr.slug}
-              onPointerEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
+              onPointerEnter={() => !touch && setActive(i)}
+              onFocus={() => !touch && setActive(i)}
               onClick={() => {
+                if (touch && active !== i) return setActive(i)
                 close()
                 openProject(pr.slug)
               }}
@@ -51,11 +54,12 @@ function WorkPanel({ close }: { close: () => void }) {
               </span>
               <span className="relative min-w-0">
                 <span className={`block truncate text-[15px] font-medium transition-colors ${active === i ? 'text-ink' : 'text-ink-muted'}`}>{pr.title}</span>
-                <span className="t-mono block truncate text-ink-faint">{pr.kind}</span>
+                <span className="t-mono hidden truncate text-ink-faint md:block">{pr.kind}</span>
               </span>
             </button>
           ))}
         </LayoutGroup>
+        </div>
         <div className="mt-auto flex items-center justify-between px-3 pb-1 pt-4">
           <button
             onClick={() => {
@@ -73,8 +77,8 @@ function WorkPanel({ close }: { close: () => void }) {
       </div>
 
       {/* live preview */}
-      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/[0.07] bg-white/[0.03]">
-        <div className="relative aspect-[16/9] overflow-hidden">
+      <div className="relative overflow-hidden rounded-[1.25rem] border max-md:order-first border-white/[0.07] bg-white/[0.03]">
+        <div className="relative aspect-[2/1] overflow-hidden md:aspect-[16/9]">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.img
               key={p.slug}
@@ -157,7 +161,7 @@ function ConnectPanel() {
     }
   }
   return (
-    <div className="grid w-[680px] grid-cols-[1fr_272px] gap-2 p-2">
+    <div className="grid w-full grid-cols-1 gap-2 p-2 md:w-[680px] md:grid-cols-[1fr_272px]">
       <div className="grid grid-cols-2 gap-1.5">
         {tiles.map((t) => (
           <a
@@ -165,7 +169,7 @@ function ConnectPanel() {
             href={t.href}
             target="_blank"
             rel="noreferrer"
-            className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.025] p-3.5 [@media(max-height:680px)]:gap-2 [@media(max-height:680px)]:p-3 transition-[border-color,background-color] duration-200 hover:border-accent/35 hover:bg-accent/[0.05]"
+            className="group relative flex flex-col justify-between gap-3 overflow-hidden md:gap-6 rounded-2xl border border-white/[0.06] bg-white/[0.025] p-3.5 [@media(max-height:680px)]:gap-2 [@media(max-height:680px)]:p-3 transition-[border-color,background-color] duration-200 hover:border-accent/35 hover:bg-accent/[0.05]"
           >
             <span className="flex items-start justify-between">
               <span className="grid size-10 place-items-center rounded-xl bg-white/[0.06] text-ink transition-colors group-hover:text-accent">{t.icon}</span>
@@ -222,10 +226,11 @@ function ConnectPanel() {
   Desktop: brand + live section label, links with a sliding hover highlight, Stripe-style dropdown
   that morphs size and slides content between menus, search field that opens the command menu,
   and a "Let's talk" call to action. Compacts once you scroll.
-  Mobile: brand, search and a hamburger that opens a full-screen glass menu.
+  Mobile: brand, search and a hamburger that opens the same glass panel as desktop, with the links as tabs.
 */
 export function Menu({ onPalette }: { onPalette: () => void }) {
   const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState<MenuKey>('work')
   const [section, setSection] = useState('')
   const [menu, setMenu] = useState<MenuKey | null>(null)
   const [dir, setDir] = useState(0)
@@ -301,8 +306,13 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
   // centre the panel under its trigger, but never let it leave the viewport
   const panelLeft = Math.max(12 - headerLeft, Math.min(panelX - size.w / 2, (typeof window !== 'undefined' ? window.innerWidth : 1440) - headerLeft - size.w - 12))
 
-  const go = (id: string) => {
+  // scrolling is paused while the sheet is open; restart it right away so whatever was tapped can scroll
+  const closeSheet = () => {
+    lenis?.start()
     setOpen(false)
+  }
+  const go = (id: string) => {
+    closeSheet()
     setMenu(null)
     requestAnimationFrame(() => scrollToTarget(`#${id}`))
   }
@@ -403,7 +413,7 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
               Let's talk
             </a>
             <button
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => (open ? closeSheet() : (setTab('work'), setOpen(true)))}
               aria-expanded={open}
               aria-controls="menu-overlay"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -455,53 +465,60 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
         </AnimatePresence>
       </header>
 
-      {/* mobile full-screen menu */}
-      <div
-        id="menu-overlay"
-        className={`fixed inset-0 z-40 flex flex-col gap-8 overflow-y-auto overscroll-contain bg-[#030409]/80 px-6 pb-10 pt-28 backdrop-blur-3xl transition-opacity duration-500 ease-fluid md:px-16 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-        aria-hidden={!open}
-        data-lenis-prevent
-      >
-        <ul className="flex flex-col">
-          {[
-            ['work', 'Exposures'],
-            ['skills', 'Instruments'],
-            ['contact', 'Contact'],
-          ].map(([id, label], i) => (
-            <li key={id} className="shrink-0 overflow-hidden border-b border-white/10">
-              <button
-                onClick={() => go(id)}
-                tabIndex={open ? 0 : -1}
-                className={`weighted flex w-full items-center justify-between py-4 text-left text-[clamp(2.5rem,11vw,8rem)] leading-[1.1] tracking-[-0.05em] transition-[transform,opacity,color,--w,--s] duration-700 ease-fluid [--s:96] [--w:480] hover:text-accent hover:[--s:76] hover:[--w:780] ${open ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
-                style={{ transitionDelay: open ? `${100 + i * 60}ms` : '0ms' }}
+      {/* mobile: the desktop dropdown as one sheet, the nav links become its tabs */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-overlay"
+            className="fixed inset-0 z-40 bg-[#030409]/70 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.25 }}
+            onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+          >
+            <motion.div
+              className={`menu-glass absolute inset-x-[3vw] flex flex-col overflow-hidden rounded-[1.75rem] ${scrolled ? 'top-20 max-h-[calc(100dvh-6rem)]' : 'top-24 max-h-[calc(100dvh-7rem)]'}`}
+              initial={{ y: -8, scale: 0.97 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={SPRING}
+              style={{ transformOrigin: 'top center' }}
+            >
+              <LayoutGroup id="nav-mobile">
+                <div className="flex shrink-0 items-center justify-between border-b border-white/[0.07] p-2">
+                  {([
+                    ['work', 'Work', 'work'],
+                    ['about', 'About'],
+                    ['skills', 'Skills'],
+                    ['contact', 'Connect', 'connect'],
+                  ] as [string, string, MenuKey?][]).map(([id, label, panel]) => (
+                    <button
+                      key={id}
+                      onClick={() => (panel ? setTab(panel) : go(id))}
+                      aria-expanded={panel ? tab === panel : undefined}
+                      className={`relative flex h-11 flex-1 items-center justify-center gap-1 rounded-full text-sm transition-colors duration-150 ${panel === tab ? 'text-ink' : 'text-ink-muted'}`}
+                    >
+                      {panel === tab && <motion.span layoutId="nav-tab" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={SPRING} />}
+                      <span className="relative">{label}</span>
+                      {panel && <CaretDown size={11} weight="bold" className={`relative transition-transform duration-300 ${panel === tab ? 'rotate-180' : ''}`} />}
+                    </button>
+                  ))}
+                </div>
+              </LayoutGroup>
+              <motion.div
+                key={tab}
+                data-lenis-prevent
+                className="min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain"
+                initial={{ opacity: 0, x: tab === 'work' ? -24 : 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={SPRING}
               >
-                {label}
-                <ArrowRight size={22} aria-hidden className="shrink-0 text-ink-muted" />
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div
-          className={`grid shrink-0 grid-cols-3 gap-2 text-sm text-ink transition-opacity duration-700 ease-fluid ${open ? 'opacity-100' : 'opacity-0'}`}
-          style={{ transitionDelay: open ? '320ms' : '0ms' }}
-        >
-          {[
-            ['Email', `mailto:${profile.email}`],
-            ['Email 2', `mailto:${profile.email2}`],
-            ['Call', `tel:${profile.phone.replace(/\s/g, '')}`],
-            ['GitHub', profile.github],
-            ['LinkedIn', profile.linkedin],
-            ['LeetCode', profile.leetcode],
-            ['Codeforces', profile.codeforces],
-            ['X', profile.x],
-            ['Resume', profile.resume],
-          ].map(([label, href]) => (
-            <a key={label} href={href} tabIndex={open ? 0 : -1} className="grid h-12 place-items-center rounded-full border border-white/10 bg-white/[0.05] hover:text-accent active:bg-white/15">
-              {label}
-            </a>
-          ))}
-        </div>
-      </div>
+                {tab === 'work' ? <WorkPanel touch close={closeSheet} /> : <ConnectPanel />}
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
