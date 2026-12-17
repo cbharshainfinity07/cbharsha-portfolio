@@ -97,6 +97,14 @@ export function Contact() {
             </IconWell>
           </button>
         </div>
+        <p className="relative mt-4 flex flex-wrap gap-2 font-mono text-sm text-ink">
+          <a className="rounded-full border border-white/10 bg-[#0b0b10]/85 px-4 py-2.5 transition-colors hover:text-accent" href={`mailto:${profile.email2}`}>
+            {profile.email2}
+          </a>
+          <a className="rounded-full border border-white/10 bg-[#0b0b10]/85 px-4 py-2.5 transition-colors hover:text-accent" href={`tel:${profile.phone.replace(/\s/g, '')}`}>
+            {profile.phone}
+          </a>
+        </p>
       </div>
       <footer className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-5 py-8 md:px-10 lg:flex-row lg:items-center lg:justify-between">
         {/* each item sits on its own small frosted pill: legible over the disk, the hole stays visible around them */}

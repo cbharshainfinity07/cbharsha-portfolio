@@ -14,10 +14,12 @@ export const profile = {
   // Hero line. Short and specific beats clever. Max ~16 words.
   intro: 'I build interfaces that feel instant and AI tools that feel human.',
   // Shown under the intro, smaller.
-  subIntro: 'B.Tech in AI and Data Science. Intern at Antmark, co-founder at Clover.',
+  subIntro: 'B.Tech in AI and Data Science. Intern at Marutsoft and Antmark, co-founder at Clover.',
   available: true,
   availability: 'Open to SDE and AI internships',
   email: 'harshacb1975@gmail.com',
+  email2: 'harsha@cbharsha.loc.cc',
+  phone: '+91 74839 61153',
   resume: '/resume.pdf',
   github: 'https://github.com/cbharshainfinity07',
   // Run `npm run github -- <username>` to pull your best repos into src/data/github.json.
@@ -106,6 +108,34 @@ const placeholderProjects: Project[] = [
     'my-repo': { title: 'Nice Name', kind: 'AI agent', blurb: 'One great sentence.', image: '/work/my-repo.jpg', live: 'https://...' },
 */
 export const projectOverrides: Record<string, Partial<Project>> = {
+  BoltAi: {
+    title: 'Bolt',
+    kind: 'Windows voice assistant',
+    blurb:
+      'Say "Hey Bolt" and a Dynamic Island for Windows opens files, arranges windows and works inside your apps. It asks before anything risky, and can wait for things to happen so you do not have to.',
+    stack: ['C#', '.NET 10', 'Python', 'Direct3D', 'Groq'],
+    image: '/work/bolt.png',
+    score: 120,
+  },
+  ZebraVoice: {
+    title: 'Zebra Voice',
+    kind: 'AI calling platform',
+    blurb:
+      'Self-hosted voice agents that call leads, answer from your own documents and write a report after every call. Built on the open-source Dograh platform during my AI internship.',
+    stack: ['Python', 'TypeScript', 'Docker', 'Qdrant'],
+    image: '/work/zebra-voice.png',
+    imagePosition: 'left top',
+    score: 110,
+  },
+  'Tend-Medi': {
+    title: 'Tend',
+    kind: 'Medication reminder app',
+    blurb:
+      'A calm medicine reminder that works with no account, no cloud and no internet. Photos of every tablet, a simple mode with bigger text, and a report for your doctor.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+    image: '/work/tend.png',
+    score: 95,
+  },
   Getchasma: {
     title: 'GetChasma',
     kind: 'Luxury eyewear commerce',
@@ -202,6 +232,7 @@ export const projects: Project[] = (githubData as GithubRepo[]).length
   : placeholderProjects
 
 export const experience = [
+  { role: 'Artificial Intelligence Intern', org: 'Marutsoft', when: 'Dec 2026 - now', note: 'Zebra Voice, AI calling' },
   { role: 'Web & App Developer Intern', org: 'Antmark', when: 'Aug 2026 - now', note: 'iOS and Android apps' },
   { role: 'Co-founder', org: 'Clover, digital studio', when: '2026 - now', note: 'Websites, apps, automations' },
   { role: 'Finalist', org: 'Makers Conclave 2026', when: '2026', note: 'NIAT flagship innovation showcase' },

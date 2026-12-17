@@ -24,7 +24,7 @@ function WorkPanel({ close }: { close: () => void }) {
   const [active, setActive] = useState(0)
   const p = projects[active]
   return (
-    <div className="grid w-[780px] grid-cols-[290px_1fr] gap-2 p-2">
+    <div className="grid w-[min(780px,calc(100vw-28px))] grid-cols-[290px_1fr] gap-2 p-2">
       <div className="flex flex-col">
         <p className="t-mono flex items-center justify-between px-3 pb-2 pt-2 text-[10px] uppercase tracking-[0.16em] text-ink-faint">
           Selected work <span>{String(projects.length).padStart(2, '0')}</span>
@@ -138,7 +138,7 @@ function WorkPanel({ close }: { close: () => void }) {
   one-click email copy and a direct "write to me".
 */
 function ConnectPanel() {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState('')
   const tiles: { label: string; sub: string; href: string; icon: ReactNode }[] = [
     { label: 'LinkedIn', sub: 'c-b-harshavardhan', href: profile.linkedin, icon: <LinkedinLogo size={20} /> },
     { label: 'GitHub', sub: profile.githubUser, href: profile.github, icon: <GithubLogo size={20} /> },
@@ -147,13 +147,13 @@ function ConnectPanel() {
     { label: 'X', sub: '@cbhinfinity0202', href: profile.x, icon: <XLogo size={19} /> },
     { label: 'Resume', sub: 'PDF, 1 page', href: profile.resume, icon: <FileText size={20} /> },
   ]
-  const copy = async () => {
+  const copy = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      await navigator.clipboard.writeText(value)
+      setCopied(value)
+      setTimeout(() => setCopied(''), 1800)
     } catch {
-      window.location.href = `mailto:${profile.email}`
+      window.location.href = value.includes('@') ? `mailto:${value}` : `tel:${value.replace(/\s/g, '')}`
     }
   }
   return (
@@ -165,7 +165,7 @@ function ConnectPanel() {
             href={t.href}
             target="_blank"
             rel="noreferrer"
-            className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.025] p-3.5 transition-[border-color,background-color] duration-200 hover:border-accent/35 hover:bg-accent/[0.05]"
+            className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.025] p-3.5 [@media(max-height:680px)]:gap-2 [@media(max-height:680px)]:p-3 transition-[border-color,background-color] duration-200 hover:border-accent/35 hover:bg-accent/[0.05]"
           >
             <span className="flex items-start justify-between">
               <span className="grid size-10 place-items-center rounded-xl bg-white/[0.06] text-ink transition-colors group-hover:text-accent">{t.icon}</span>
@@ -191,15 +191,21 @@ function ConnectPanel() {
           Open to SDE and AI internships.
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">I reply within a day. Email is the fastest way in.</p>
-        <button
-          onClick={copy}
-          className="mt-auto flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-left transition-colors hover:border-white/25"
-        >
-          <span className="t-mono truncate text-ink">{copied ? 'Copied to clipboard' : profile.email}</span>
-          <span className={`grid size-7 shrink-0 place-items-center rounded-lg ${copied ? 'bg-accent text-[#0b0b0b]' : 'bg-white/10 text-ink'}`}>
-            {copied ? <Check size={14} weight="bold" /> : <Copy size={14} />}
-          </span>
-        </button>
+        <div className="mt-auto flex flex-col gap-1.5 pt-4">
+          {[profile.email, profile.email2, profile.phone].map((value) => (
+            <button
+              key={value}
+              onClick={() => copy(value)}
+              aria-label={`Copy ${value}`}
+              className="flex h-10 items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/30 pl-3 pr-1.5 text-left transition-colors hover:border-white/25"
+            >
+              <span className="t-mono truncate text-ink">{copied === value ? 'Copied to clipboard' : value}</span>
+              <span className={`grid size-7 shrink-0 place-items-center rounded-lg ${copied === value ? 'bg-accent text-[#0b0b0b]' : 'bg-white/10 text-ink'}`}>
+                {copied === value ? <Check size={14} weight="bold" /> : <Copy size={14} />}
+              </span>
+            </button>
+          ))}
+        </div>
         <a
           href={`mailto:${profile.email}`}
           className="mt-2 flex h-10 items-center justify-center gap-2 rounded-xl bg-accent text-sm font-semibold text-[#0b0b0b] transition-colors hover:bg-accent-soft"
@@ -273,8 +279,9 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
   // measure the active panel so the shell can morph to its size
   useLayoutEffect(() => {
     if (!menu || !content.current) return
-    const r = content.current.getBoundingClientRect()
-    setSize({ w: r.width, h: r.height })
+    // layout size, not getBoundingClientRect: the panel is still scaled down by its entry animation here.
+    // +2 for the shell's own hairline border.
+    setSize({ w: content.current.offsetWidth + 2, h: content.current.offsetHeight + 2 })
   }, [menu])
 
   const show = (key: MenuKey, trigger: HTMLElement) => {
@@ -376,16 +383,16 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
               onClick={onPalette}
               onPointerEnter={hideSoon}
               aria-label="Search and jump (command menu)"
-              className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 text-sm sm:pr-1.5 md:h-10 text-ink-faint transition-colors duration-150 hover:border-white/20 hover:text-ink"
+              className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 text-sm md:h-10 md:px-3.5 lg:pr-2 text-ink-muted transition-colors duration-150 hover:border-white/20 hover:text-ink"
             >
               <MagnifyingGlass size={15} />
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="t-mono hidden rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-[10px] text-ink-muted sm:inline [@media(pointer:coarse)]:hidden">
+              <span className="hidden md:inline">Search</span>
+              <kbd className="hidden h-6 items-center rounded-full bg-white/[0.08] px-2 font-sans text-xs leading-none text-ink-muted lg:inline-flex [@media(pointer:coarse)]:hidden">
                 {isMac ? '⌘' : 'Ctrl'} K
               </kbd>
             </button>
             <a
-              href={`mailto:${profile.email}`}
+              href={`mailto:${profile.email},${profile.email2}`}
               onPointerEnter={hideSoon}
               className="group hidden h-10 items-center gap-2 rounded-full bg-accent pl-3.5 pr-4 text-sm font-semibold text-[#0b0b0b] transition-colors duration-300 hover:bg-accent-soft md:flex"
             >
@@ -432,7 +439,8 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
                     key={menu}
                     ref={content}
                     custom={dir}
-                    className="absolute left-0 top-0"
+                    data-lenis-prevent
+                    className="absolute left-0 top-0 max-h-[calc(100dvh-7rem)] overflow-y-auto overflow-x-hidden overscroll-contain"
                     initial={{ opacity: 0, x: dir * 48 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: dir * -48 }}
@@ -477,6 +485,8 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
         >
           {[
             ['Email', `mailto:${profile.email}`],
+            ['Email 2', `mailto:${profile.email2}`],
+            ['Call', `tel:${profile.phone.replace(/\s/g, '')}`],
             ['GitHub', profile.github],
             ['LinkedIn', profile.linkedin],
             ['LeetCode', profile.leetcode],

@@ -1,5 +1,65 @@
 [
   {
+    "name": "BoltAi",
+    "owner": "cbharshainfinity07",
+    "description": "",
+    "url": "https://github.com/cbharshainfinity07/BoltAi",
+    "homepage": "",
+    "stars": 0,
+    "forks": 0,
+    "language": "C#",
+    "languages": [
+      {
+        "name": "C#",
+        "share": 86
+      },
+      {
+        "name": "Python",
+        "share": 14
+      },
+      {
+        "name": "PowerShell",
+        "share": 0
+      }
+    ],
+    "topics": [],
+    "created": "2026-12-16T10:22:13Z",
+    "pushed": "2026-12-16T10:35:36Z",
+    "score": 10
+  },
+  {
+    "name": "ZebraVoice",
+    "owner": "cbharshainfinity07",
+    "description": "",
+    "url": "https://github.com/cbharshainfinity07/ZebraVoice",
+    "homepage": "",
+    "stars": 0,
+    "forks": 0,
+    "language": "Python",
+    "languages": [
+      {
+        "name": "Python",
+        "share": 86
+      },
+      {
+        "name": "TypeScript",
+        "share": 12
+      },
+      {
+        "name": "Shell",
+        "share": 1
+      },
+      {
+        "name": "JavaScript",
+        "share": 0
+      }
+    ],
+    "topics": [],
+    "created": "2026-12-17T06:02:06Z",
+    "pushed": "2026-12-17T06:43:11Z",
+    "score": 9
+  },
+  {
     "name": "Vaani-Voice-Rag",
     "owner": "cbharshainfinity07",
     "description": "Vaani — a secure multilingual voice-enabled RAG system for MSMARCO-XI, with Sarvam speech-to-text, Qdrant retrieval, Ollama Cloud answer generation, citations, guardrails, and cloud deployment support.",
@@ -29,55 +89,46 @@
     "topics": [],
     "created": "2026-08-13T12:56:20Z",
     "pushed": "2026-08-21T13:45:45Z",
-    "score": 11.2
+    "score": 8
   },
   {
-    "name": "Clover-agency",
+    "name": "Tend-Medi",
     "owner": "cbharshainfinity07",
-    "description": "Clover — Independent digital studio. Websites, apps, automations, and WhatsApp systems for teams that want to lead the category.",
-    "url": "https://github.com/cbharshainfinity07/Clover-agency",
-    "homepage": "https://cloveragency.vercel.app",
+    "description": "Tend: a calm, private, offline-first medication reminder for iOS and Android. Expo + React Native. No account, no cloud.",
+    "url": "https://github.com/cbharshainfinity07/Tend-Medi",
+    "homepage": "https://github.com/cbharshainfinity07/Tend-Medi/releases/latest",
     "stars": 0,
     "forks": 0,
-    "language": "HTML",
+    "language": "TypeScript",
     "languages": [
       {
-        "name": "HTML",
-        "share": 100
-      }
-    ],
-    "topics": [],
-    "created": "2026-08-17T09:11:27Z",
-    "pushed": "2026-08-18T07:03:25Z",
-    "score": 10.5
-  },
-  {
-    "name": "Getchasma",
-    "owner": "cbharshainfinity07",
-    "description": "👓 Next-gen luxury optical e-commerce platform with an interactive 3D eyewear studio, real-time lens simulator, automated order fulfillment, smart returns, and executive admin analytics.",
-    "url": "https://github.com/cbharshainfinity07/Getchasma",
-    "homepage": "",
-    "stars": 0,
-    "forks": 0,
-    "language": "JavaScript",
-    "languages": [
-      {
-        "name": "JavaScript",
+        "name": "TypeScript",
         "share": 99
       },
       {
-        "name": "HTML",
-        "share": 0
+        "name": "Python",
+        "share": 1
       },
       {
-        "name": "CSS",
+        "name": "JavaScript",
         "share": 0
       }
     ],
-    "topics": [],
-    "created": "2026-09-14T02:36:22Z",
-    "pushed": "2026-09-20T06:43:17Z",
-    "score": 9
+    "topics": [
+      "android",
+      "expo",
+      "health",
+      "ios",
+      "medication-reminder",
+      "offline-first",
+      "pill-reminder",
+      "privacy",
+      "react-native",
+      "typescript"
+    ],
+    "created": "2026-10-06T16:36:21Z",
+    "pushed": "2026-10-07T03:05:21Z",
+    "score": 7
   },
   {
     "name": "sentient-os-clone",
@@ -105,6 +156,54 @@
     "topics": [],
     "created": "2026-09-08T07:22:57Z",
     "pushed": "2026-09-08T07:26:25Z",
-    "score": 9
+    "score": 6
+  },
+  {
+    "name": "Clover-agency",
+    "owner": "cbharshainfinity07",
+    "description": "Clover — Independent digital studio. Websites, apps, automations, and WhatsApp systems for teams that want to lead the category.",
+    "url": "https://github.com/cbharshainfinity07/Clover-agency",
+    "homepage": "https://cloveragency.vercel.app",
+    "stars": 0,
+    "forks": 0,
+    "language": "HTML",
+    "languages": [
+      {
+        "name": "HTML",
+        "share": 100
+      }
+    ],
+    "topics": [],
+    "created": "2026-08-17T09:11:27Z",
+    "pushed": "2026-08-18T07:03:25Z",
+    "score": 5
+  },
+  {
+    "name": "Getchasma",
+    "owner": "cbharshainfinity07",
+    "description": "👓 Next-gen luxury optical e-commerce platform with an interactive 3D eyewear studio, real-time lens simulator, automated order fulfillment, smart returns, and executive admin analytics.",
+    "url": "https://github.com/cbharshainfinity07/Getchasma",
+    "homepage": "",
+    "stars": 0,
+    "forks": 0,
+    "language": "JavaScript",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "share": 99
+      },
+      {
+        "name": "CSS",
+        "share": 1
+      },
+      {
+        "name": "HTML",
+        "share": 0
+      }
+    ],
+    "topics": [],
+    "created": "2026-09-14T02:36:22Z",
+    "pushed": "2026-11-20T08:21:45Z",
+    "score": 4
   }
 ]
