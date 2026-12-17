@@ -1,4 +1,4 @@
-<a href="https://cbharsha.vercel.app">
+<a href="https://cbharsha.loc.cc">
   <img src="docs/hero.jpg" alt="Deep Field: the name HARSHA drawn in 26,000 particles over a nebula" width="100%" />
 </a>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://cbharsha.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-cbharsha.vercel.app-e9b45c?style=for-the-badge&labelColor=0a0c14" /></a>
+  <a href="https://cbharsha.loc.cc"><img alt="Live site" src="https://img.shields.io/badge/live-cbharsha.loc.cc-e9b45c?style=for-the-badge&labelColor=0a0c14" /></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://cbharsha.vercel.app">Live site</a> &nbsp;·&nbsp;
+  <a href="https://cbharsha.loc.cc">Live site</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/c-b-harshavardhan-97a2b8375/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://github.com/cbharshainfinity07">GitHub</a> &nbsp;·&nbsp;
   <a href="https://leetcode.com/u/cbharshainfinity07/">LeetCode</a> &nbsp;·&nbsp;
