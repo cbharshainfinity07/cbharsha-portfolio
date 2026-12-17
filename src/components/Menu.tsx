@@ -458,29 +458,31 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
       {/* mobile full-screen menu */}
       <div
         id="menu-overlay"
-        className={`fixed inset-0 z-40 flex flex-col justify-end overflow-hidden bg-[#030409]/80 px-6 pb-16 backdrop-blur-3xl transition-opacity duration-500 ease-fluid md:px-16 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`fixed inset-0 z-40 flex flex-col gap-8 overflow-y-auto overscroll-contain bg-[#030409]/80 px-6 pb-10 pt-28 backdrop-blur-3xl transition-opacity duration-500 ease-fluid md:px-16 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         aria-hidden={!open}
+        data-lenis-prevent
       >
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col">
           {[
             ['work', 'Exposures'],
             ['skills', 'Instruments'],
             ['contact', 'Contact'],
           ].map(([id, label], i) => (
-            <li key={id} className="overflow-hidden">
+            <li key={id} className="shrink-0 overflow-hidden border-b border-white/10">
               <button
                 onClick={() => go(id)}
                 tabIndex={open ? 0 : -1}
-                className={`weighted block text-left max-w-full text-[clamp(2.5rem,11vw,8rem)] leading-[1] tracking-[-0.05em] transition-[transform,opacity,color,--w,--s] duration-700 ease-fluid [--s:96] [--w:480] hover:text-accent hover:[--s:76] hover:[--w:780] ${open ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
+                className={`weighted flex w-full items-center justify-between py-4 text-left text-[clamp(2.5rem,11vw,8rem)] leading-[1.1] tracking-[-0.05em] transition-[transform,opacity,color,--w,--s] duration-700 ease-fluid [--s:96] [--w:480] hover:text-accent hover:[--s:76] hover:[--w:780] ${open ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}
                 style={{ transitionDelay: open ? `${100 + i * 60}ms` : '0ms' }}
               >
                 {label}
+                <ArrowRight size={22} aria-hidden className="shrink-0 text-ink-muted" />
               </button>
             </li>
           ))}
         </ul>
         <div
-          className={`t-mono mt-10 flex flex-wrap gap-x-7 text-ink-muted transition-opacity duration-700 ease-fluid ${open ? 'opacity-100' : 'opacity-0'}`}
+          className={`grid shrink-0 grid-cols-3 gap-2 text-sm text-ink transition-opacity duration-700 ease-fluid ${open ? 'opacity-100' : 'opacity-0'}`}
           style={{ transitionDelay: open ? '320ms' : '0ms' }}
         >
           {[
@@ -494,7 +496,7 @@ export function Menu({ onPalette }: { onPalette: () => void }) {
             ['X', profile.x],
             ['Resume', profile.resume],
           ].map(([label, href]) => (
-            <a key={label} href={href} tabIndex={open ? 0 : -1} className="inline-block py-3 hover:text-accent">
+            <a key={label} href={href} tabIndex={open ? 0 : -1} className="grid h-12 place-items-center rounded-full border border-white/10 bg-white/[0.05] hover:text-accent active:bg-white/15">
               {label}
             </a>
           ))}
